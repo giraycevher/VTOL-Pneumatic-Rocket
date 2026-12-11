@@ -1,6 +1,6 @@
-# VTOL-Pneumatic-Rocket
+# VTVL Pneumatic Rocket — Landing Control
 
-Vertical landing pneumatic rocket algorithm — TEKNOFEST hybrid/pneumatic rocket suicide-burn landing project (Propulse Aviyonik).
+Vertical-landing (VTVL) control for a TEKNOFEST hybrid/pneumatic rocket suicide-burn landing project (Propulse Aviyonik).
 
 The rocket free-falls (or descends under drag) from a fixed altitude and must land under a strict touchdown-speed limit (0.2 m/s in the current TEKNOFEST specification, down from an earlier 2.0 m/s limit) using a single on/off (or PWM-throttled) main valve for vertical braking and cold-gas RCS thrusters for attitude (pitch/roll) control. This repo tracks the control-algorithm iterations, the offline/online trajectory optimization work, and the vehicle's 3D geometry.
 
@@ -27,10 +27,28 @@ The rocket free-falls (or descends under drag) from a fixed altitude and must la
 - **`simulink/`**
   - `simpleTVCRocketModel.slx` — Simulink block-diagram model of the vehicle plant (and/or TVC control loop); `.slxc` is MATLAB's auto-generated model cache, kept alongside for reference but safe to delete/regenerate locally.
 
-![Simulink Model](visual/Sımulink.png)
+## Results
+
+| | First controller | `landing_controller_v6.m` |
+|---|---|---|
+| Touchdown speed | — | ~0.15 m/s (limit 0.2 m/s) |
+| Fuel remaining at touchdown | ~5.7% | ~59% |
+
+A recording of a simulated landing is in [`visual/Landing.mp4`](visual/Landing.mp4).
+
+![Simulink Model](visual/Simulink.png)
+
 ## Requirements
 
 MATLAB with the Control System Toolbox (`lqr`) and, for the `mpc/` scripts, the Model Predictive Control Toolbox (`nlmpc`). Add the repo root to the MATLAB path (or just `cd` into it) before running any script, since the `control/` scripts locate `utils/pwm_quantize.m` via a path relative to their own file location.
+
+## How to Run
+
+```matlab
+cd VTOL-Pneumatic-Rocket          % repository root
+run control/landing_controller_v6.m   % current reference controller
+run control/rocket_monte_carlo.m      % 20-run robustness sweep
+```
 
 ## Status
 
